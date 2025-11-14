@@ -1,0 +1,187 @@
+<!--
+GARUD FIXER - Single-file HTML landing page (mobile 9:16)
+Instructions: Replace "profile.jpg" with your uploaded profile photo (square).
+Designed to avoid text overlap and fit portrait (9:16) mobile screens.
+-->
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>GARUD FIXER - Landing (Mobile 9:16)</title>
+  <style>
+    :root{
+      --bg1: #041025; /* dark blue/black */
+      --bg2: #092b54; /* bluish */
+      --accent: #0ea5e9; /* blue accent */
+      --orange: #ff8a00; /* bhagwa-like */
+      --white: #ffffff;
+      --card-pad: 18px;
+      --radius: 22px;
+    }
+
+    /* Center the 9:16 mobile frame in the viewport */
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg1) 0%, #000814 60%);display:flex;align-items:center;justify-content:center;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica', 'Arial',sans-serif;color:var(--white)}
+
+    /* Frame that keeps 9:16 ratio */
+    .frame{width:380px; /* typical mobile width */
+           aspect-ratio: 9 / 16; /* enforces 9:16 */
+           position:relative;overflow:hidden;border-radius:18px;box-shadow:0 18px 60px rgba(0,0,0,.7);background: radial-gradient(1200px 600px at 10% 10%, rgba(10,40,80,.6), transparent), linear-gradient(180deg,var(--bg2),var(--bg1));}
+
+    /* starfield */
+    .stars{position:absolute;inset:0;pointer-events:none;background:transparent}
+    .stars::before,.stars::after{content:"";position:absolute;inset:0;background-repeat:repeat;background-size:2px 2px;opacity:.9;animation: drift 60s linear infinite}
+    .stars::before{background-image: radial-gradient(#ffffff33 1px, transparent 1px);transform:translateZ(0);filter:blur(.3px);opacity:.7}
+    .stars::after{background-image: radial-gradient(#ffffff20 1px, transparent 1px);opacity:.35;animation-duration:120s}
+    @keyframes drift{from{transform:translateY(0)}to{transform:translateY(-200px)}}
+
+    /* top lighting / profile circle */
+    .top-area{position:relative;padding:18px;display:flex;flex-direction:column;align-items:center;gap:8px}
+    .profile-ring{width:120px;height:120px;border-radius:999px;display:flex;align-items:center;justify-content:center;position:relative;}
+    .profile-ring::before{content:"";position:absolute;inset:-12px;border-radius:999px;background: conic-gradient(from 0deg, #00eaff, #00c8ff, #009dff, #005dff, #7a00ff, #ff008c, #ff3b00, #ff8400, #ffe600, #00eaff);filter:blur(22px) brightness(1.4);opacity:1;}mix-blend-mode:screen}
+    .profile-ring::after{content:"";position:absolute;inset:-18px;border-radius:999px;background:radial-gradient(ellipse at center, rgba(255,255,255,.06), transparent 40%);}
+    .profile-img{width:100px;height:100px;border-radius:999px;object-fit:cover;border:4px solid rgba(255,255,255,.06);box-shadow:0 6px 30px rgba(0,0,0,.6);background:linear-gradient(180deg,#111, #222)}
+
+    /* glowing circle pulse */
+    .profile-glow{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:999px;mix-blend-mode:overlay;animation: pulse 2.8s linear infinite}
+    @keyframes pulse{0%{filter:blur(6px);opacity:.8}50%{filter:blur(18px);opacity:.45}100%{filter:blur(6px);opacity:.8}}
+
+    /* main headline area */
+    .title-area{display:flex;flex-direction:column;align-items:center;padding:6px 24px;text-align:center;gap:6px}
+
+    /* 3D-fire style text - GARUD FIXER */
+    .brand{font-weight:900;font-size:36px;line-height:1;letter-spacing:1px;padding:6px 10px;position:relative;color:#fff;text-transform:uppercase;-webkit-text-stroke:1px rgba(0,0,0,.6);}
+    .brand .flame{
+      display:inline-block;
+      background:linear-gradient(180deg,#fff 0%, #ffd600 18%, #ff5a00 55%, #8b0000 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 18px rgba(255,80,0,.35));
+      text-shadow: 0 1px 0 rgba(0,0,0,.6), 0 6px 24px rgba(255,120,0,.2);
+      transform:translateZ(0);
+    }
+    /* small 3D depth */
+    .brand::after{content:'';position:absolute;left:6px;top:6px;width:100%;height:100%;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent);z-index:-1;border-radius:6px;opacity:.9}
+
+    .subtitle{font-size:13px;opacity:.95;font-weight:700}
+
+    /* freebies line */
+    .free{margin-top:4px;font-size:13px;font-weight:600;opacity:.95}
+
+    /* telegram button */
+    .cta-wrap{display:flex;justify-content:center;padding:12px}
+    .cta{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:linear-gradient(180deg,var(--accent),#0284c7);text-decoration:none;color:#fff;font-weight:800;font-size:15px;box-shadow:0 10px 30px rgba(2,132,199,.18);border:1px solid rgba(255,255,255,.06)}
+    .cta svg{width:20px;height:20px;display:block}
+
+    /* timer area */
+    .timer-card{margin:6px 28px;padding:12px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.02));display:flex;flex-direction:column;align-items:center;gap:6px}
+    .timer{font-size:34px;font-weight:900;letter-spacing:2px}
+    .timer-label{font-size:12px;font-weight:700;opacity:.9}
+
+    /* bottom area */
+    .bottom{position:absolute;left:0;right:0;bottom:10px;display:flex;align-items:center;justify-content:center;padding:8px}
+    .baap{font-weight:900;font-size:14px;padding:8px 14px;border-radius:999px;background:linear-gradient(90deg,#111, rgba(255,255,255,.02));display:flex;align-items:center;gap:12px}
+    .flag{width:34px;height:20px;border-radius:3px;position:relative;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+    .flag::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--orange),#ffb357);transform-origin:left center;animation: wave 1.6s ease-in-out infinite}
+    @keyframes wave{0%{transform:translateY(0)}50%{transform:translateY(-3px)}100%{transform:translateY(0)}}
+
+    /* avoid overlap: spacing */
+    .spacer{height:6px}
+
+    /* Responsive tweaks for smaller widths */
+    @media (max-width:380px){.frame{width:100vw;border-radius:0}.brand{font-size:32px}.profile-ring{width:110px;height:110px}.profile-img{width:90px;height:90px}.timer{font-size:30px}}
+
+    /* subtle floating animations */
+    .profile-ring{animation: floaty 6s ease-in-out infinite}
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+  /* enhanced outer pulse */
+.profile-outer-pulse{position:absolute;inset:-28px;border-radius:999px;background:conic-gradient(from 0deg,#00eaff88,#008cff55,#7a00ff55,#ff008c55,#ff3b0055,#ffe60055,#00eaff88);filter:blur(32px);animation:outerPulse 3.5s ease-in-out infinite;opacity:.75;}
+@keyframes outerPulse{0%{transform:scale(.9);opacity:.6}50%{transform:scale(1.08);opacity:1}100%{transform:scale(.9);opacity:.6}}
+
+/* animated color shift */
+@keyframes colorShift{0%{filter:hue-rotate(0deg)}50%{filter:hue-rotate(180deg)}100%{filter:hue-rotate(360deg)}}
+.profile-ring{animation: floaty 6s ease-in-out infinite, colorShift 8s linear infinite;}
+
+/* electric sparks */
+.spark{position:absolute;width:6px;height:6px;background:radial-gradient(#fff,#0ff);border-radius:50%;box-shadow:0 0 12px #0ff;animation:sparkMove 1.2s linear infinite;} 
+@keyframes sparkMove{0%{transform:translate(0,0);opacity:1}50%{transform:translate(14px,-22px);opacity:.4}100%{transform:translate(-6px,-40px);opacity:0}}
+
+</style>
+</head>
+<body>
+  <div class="frame" role="main" aria-label="GARUD FIXER landing preview">
+
+    <div class="stars" aria-hidden="true"></div>
+
+    <div style="position:relative;z-index:6"> <!-- content stack -->
+
+      <div class="top-area">
+        <div class="profile-ring" aria-hidden="true">
+          <!-- Replace profile.jpg with your uploaded image filename. Keep it square for best fit. -->
+          <img src="baazi9.jpg" alt="GARUD FIXER" class="profile-img" id="profileImg">
+          <div class="profile-glow"></div>
+        </div>
+
+        <div class="title-area">
+          <div class="brand"><span class="flame">-GARUD FIXER</span></div>
+          <div class="subtitle">BEST CRICKET ANALYST</div>
+          <div class="free">FREE TIPS AND TRICKS</div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="cta-wrap">
+        <a class="cta" href="https://t.me/+rUOd7gGao9AwZDk1" target="_blank" rel="noopener noreferrer">
+          <!-- left telegram icon -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.07 8.04l-1.6 7.54c-.12.56-.43.69-.87.43l-2.4-1.77-1.15 1.11c-.13.13-.24.24-.5.24l.18-2.52 4.59-4.15c.2-.18-.04-.28-.31-.1l-5.67 3.57-2.44-.76c-.53-.17-.54-.53.11-.79L15.9 7.96c.47-.2.88.11.74.67z"/></svg>
+          <span style="font-weight:900;">JOIN TELEGRAM</span>
+          <!-- right telegram icon (mirrored) -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.07 8.04l-1.6 7.54c-.12.56-.43.69-.87.43l-2.4-1.77-1.15 1.11c-.13.13-.24.24-.5.24l.18-2.52 4.59-4.15c.2-.18-.04-.28-.31-.1l-5.67 3.57-2.44-.76c-.53-.17-.54-.53.11-.79L15.9 7.96c.47-.2.88.11.74.67z"/></svg>
+        </a>
+      </div>
+
+      <div class="timer-card" style="margin-top:8px;z-index:6">
+        <div class="timer" id="countdown">59</div>
+        <div class="timer-label">FREE JOINING ENDS IN</div>
+      </div>
+
+    </div>
+
+    <!-- bottom KNOWLEDGE KA BAAP BAAZIGAR with flags -->
+    <div class="bottom" style="z-index:7">
+      <div class="flag" aria-hidden="true" style="margin-right:10px"></div>
+      <div class="baap">KNOWLEDGE KA BAAP BAAZIGAR</div>
+      <div class="flag" aria-hidden="true" style="margin-left:10px"></div>
+    </div>
+
+    <!-- small accessibility hints -->
+    <div style="position:absolute;left:10px;bottom:10px;font-size:10px;opacity:.2;z-index:8">GARUD FIXER</div>
+
+  </div>
+
+  <script>
+    // Countdown 59 -> 1 (stops at 1). Live decrement every second.
+    (function(){
+      const el = document.getElementById('countdown');
+      let v = 59;
+      el.textContent = v;
+      const id = setInterval(()=>{
+        v--;
+        if(v < 1){
+          v = 1; // keep at 1 and stop
+          el.textContent = v;
+          clearInterval(id);
+          return;
+        }
+        el.textContent = v;
+      }, 1000);
+    })();
+
+    // Optional: if user uploads an image via drag-drop, preview into the circle
+    document.getElementById('profileImg').addEventListener('error', function(){
+      // fallback look if profile.jpg is not present
+      this.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="100%" height="100%" fill="%23022233"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23fff" font-size="18">Upload profile.jpg</text></svg>'
+    });
+  </script>
+</body>
+</html>
